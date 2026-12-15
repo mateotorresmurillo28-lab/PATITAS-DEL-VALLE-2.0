@@ -7,12 +7,12 @@ from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.hashers import check_password, make_password
 from django.contrib.auth.models import Group
-from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
 
 from .forms import CodigoVerificacionForm, MascotaForm, PerfilForm, RegistroForm
+from .correos import enviar_codigo_verificacion
 from .models import Mascota, Perfil, RegistroPendiente
 
 User = get_user_model()
@@ -22,6 +22,10 @@ MAX_CODE_ATTEMPTS = 5
 
 
 def _email_is_configured():
+    if settings.EMAIL_BACKEND == "django.core.mail.backends.locmem.EmailBackend":
+        return True
+    if settings.RESEND_API_KEY:
+        return bool(settings.DEFAULT_FROM_EMAIL)
     return all((settings.EMAIL_HOST, settings.EMAIL_HOST_USER, settings.EMAIL_HOST_PASSWORD, settings.DEFAULT_FROM_EMAIL))
 
 
@@ -48,11 +52,7 @@ def registro(request):
                     },
                 )
                 try:
-                    send_mail(
-                        "Tu código de verificación · Patitas del Valle",
-                        f"Hola {data['first_name']},\n\nTu código para verificar el correo es: {code}\n\nVence en 10 minutos y solo puede usarse una vez. Si no solicitaste esta cuenta, ignora este mensaje.",
-                        settings.DEFAULT_FROM_EMAIL, [data["email"]], fail_silently=False,
-                    )
+                    enviar_codigo_verificacion(data["email"], data["first_name"], code)
                 except Exception:
                     pending.delete()
                     messages.error(request, "No se pudo enviar el correo. Verifica la configuración SMTP o inténtalo más tarde.")
@@ -135,20 +135,16 @@ def reenviar_codigo(request):
         return redirect("usuarios:verificar_registro")
 
     code = f"{secrets.randbelow(1_000_000):06d}"
-    pending.codigo_hash = make_password(code)
-    pending.creado = now
-    pending.expira = now + CODE_TTL
-    pending.intentos = 0
-    pending.save(update_fields=["codigo_hash", "creado", "expira", "intentos"])
     try:
-        send_mail(
-            "Tu nuevo código de verificación · Patitas del Valle",
-            f"Hola {pending.first_name},\n\nTu nuevo código es: {code}\n\nVence en 10 minutos y solo puede usarse una vez.",
-            settings.DEFAULT_FROM_EMAIL, [pending.email], fail_silently=False,
-        )
+        enviar_codigo_verificacion(pending.email, pending.first_name, code)
     except Exception:
         messages.error(request, "No se pudo enviar el código. Inténtalo más tarde.")
     else:
+        pending.codigo_hash = make_password(code)
+        pending.creado = now
+        pending.expira = now + CODE_TTL
+        pending.intentos = 0
+        pending.save(update_fields=["codigo_hash", "creado", "expira", "intentos"])
         messages.success(request, "Enviamos un nuevo código a tu correo. El anterior dejó de ser válido.")
     return redirect("usuarios:verificar_registro")
 
