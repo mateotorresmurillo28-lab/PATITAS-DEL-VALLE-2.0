@@ -43,7 +43,7 @@ python manage.py promover_administrador TU_USUARIO  # solo si usarás un adminis
 python manage.py runserver
 ```
 
-Visita `http://127.0.0.1:8000/`. El registro requiere SMTP configurado; el c?digo se env?a por correo y nunca se muestra en pantalla. Usa una contrase?a de aplicaci?n de Gmail si eliges Gmail.
+Visita `http://127.0.0.1:8000/`. El registro env?a c?digos por SMTP en local o por la API HTTPS de Resend en Render; nunca muestra el c?digo en pantalla.
 
 ## Pruebas y evidencias
 
@@ -68,8 +68,8 @@ python a_csv.py resultados.xml
 | `DATABASE_URL` | URL PostgreSQL de Neon; opcional local (SQLite por defecto). |
 | `ALLOWED_HOSTS` | Hosts permitidos, separados por coma. Render añade `RENDER_EXTERNAL_HOSTNAME`. |
 | `CSRF_TRUSTED_ORIGINS` | Orígenes HTTPS adicionales; Render agrega el host automático. |
-| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Servidor SMTP para activación y recuperación de cuentas. |
-| `EMAIL_USE_TLS`, `EMAIL_TIMEOUT`, `DEFAULT_FROM_EMAIL` | TLS SMTP, tiempo m?ximo de conexi?n y remitente visible. |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Servidor SMTP para correo local. Render gratuito usa la API de Resend. |
+| `EMAIL_USE_TLS`, `EMAIL_TIMEOUT`, `DEFAULT_FROM_EMAIL`, `RESEND_API_KEY` | Transporte de correo, remitente y clave secreta de Resend. |
 | `WEB_CONCURRENCY` | Número de workers Gunicorn; Render usa 2 por defecto. |
 
 ## Preparar y desplegar en Render + Neon
@@ -79,7 +79,7 @@ python a_csv.py resultados.xml
 3. Crea un repositorio vacío en GitHub. En esta carpeta ejecuta `git init`, `git add .`, `git status`, `git commit -m "Preparar Patitas del Valle 2.0"`, `git branch -M main`, `git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git` y `git push -u origin main`. Sustituye el remoto por la dirección real de tu repositorio.
 4. En Neon crea un proyecto PostgreSQL y copia su cadena de conexión desde el panel de conexión. Trátala como una contraseña. No la pegues en archivos ni en el chat.
 5. En Render importa el repositorio de GitHub como **Web Service**. El `render.yaml` configura `bash build.sh` y Gunicorn. Revisa las variables detectadas antes de crear el servicio.
-6. En Render agrega `DATABASE_URL` con la cadena de Neon. Agrega credenciales SMTP si usarás correo real. `SECRET_KEY` se puede generar desde `render.yaml`; verifica que `DEBUG=False`. Render expone automáticamente el host y el proyecto lo añade a hosts y orígenes CSRF.
+6. En Render agrega `DATABASE_URL` con la conexi?n directa de Neon (sin `-pooler` porque el script aplica migraciones). Configura `RESEND_API_KEY` para enviar c?digos por HTTPS; Render gratuito bloquea SMTP saliente. Define `DEFAULT_FROM_EMAIL`, `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` y `DJANGO_SUPERUSER_PASSWORD` como variables secretas. `SECRET_KEY` se genera desde `render.yaml`; verifica que `DEBUG=False`.
 7. Inicia el despliegue y revisa los logs de instalación, migraciones, `collectstatic` y arranque de Gunicorn. Configura roles y un superusuario en la consola de Render (`python manage.py configurar_roles` y `python manage.py createsuperuser`); no guardes la contraseña como un valor versionado.
 8. Ejecuta `python revisar_despliegue.py` en un entorno con variables de producción para obtener `revision_despliegue.csv`. Después ejecuta `python verificar_sitio.py https://TU-SERVICIO.onrender.com` para generar `verificacion_sitio.csv`.
 
@@ -101,3 +101,9 @@ El entorno de trabajo no permitió iniciar `python.exe`/`py.exe` al preparar est
 
 
 Las fotos de portada, categorías y servicios están guardadas en `static/images` y se usan como material de muestra. Fotos referenciales de Unsplash: [perro en pradera](https://unsplash.com/photos/a-close-up-of-a-dog-sitting-in-the-grass-Brl_nIVPkb0), [gato naranja](https://unsplash.com/ja/%E5%86%99%E7%9C%9F/%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%E3%81%A8%E7%99%BD%E3%81%AE%E3%81%B6%E3%81%A1%E7%8C%AB-ng9yenZfeuI), [peluquería canina](https://unsplash.com/photos/a-small-white-dog-being-cut-with-a-pair-of-scissors-LpK2xddrElI).
+
+## Despliegue gratuito con Render y Neon
+
+El `render.yaml` define un Web Service Free en Ohio, ejecuta `bash build.sh` y arranca Gunicorn. `build.sh` aplica migraciones, configura los roles, crea el superusuario si se definieron sus variables y re?ne est?ticos. Neon debe estar en una regi?n cercana; usa su cadena directa con `sslmode=require` y mantenla solo en `DATABASE_URL` de Render.
+
+Render Free bloquea los puertos SMTP 25, 465 y 587. Para correos de verificaci?n en ese servicio, configura `RESEND_API_KEY` y `DEFAULT_FROM_EMAIL`; la aplicaci?n usa la API HTTPS de Resend. El remitente de prueba `onboarding@resend.dev` solo permite entregar al correo propietario de la cuenta de Resend. Para enviar a otras personas, verifica un dominio propio y configura un remitente de ese dominio. Nunca subas `.env` ni claves de servicio.
