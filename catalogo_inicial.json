@@ -1,0 +1,165 @@
+[
+{
+  "model": "app_catalogo.categoria",
+  "pk": 1,
+  "fields": {
+    "nombre": "Alimentos",
+    "slug": "alimentos",
+    "descripcion": "",
+    "activa": true
+  }
+},
+{
+  "model": "app_catalogo.categoria",
+  "pk": 2,
+  "fields": {
+    "nombre": "Accesorios",
+    "slug": "accesorios",
+    "descripcion": "",
+    "activa": true
+  }
+},
+{
+  "model": "app_catalogo.categoria",
+  "pk": 3,
+  "fields": {
+    "nombre": "Juguetes",
+    "slug": "juguetes",
+    "descripcion": "",
+    "activa": true
+  }
+},
+{
+  "model": "app_catalogo.categoria",
+  "pk": 4,
+  "fields": {
+    "nombre": "Higiene",
+    "slug": "higiene",
+    "descripcion": "",
+    "activa": true
+  }
+},
+{
+  "model": "app_catalogo.categoria",
+  "pk": 5,
+  "fields": {
+    "nombre": "Salud",
+    "slug": "salud",
+    "descripcion": "",
+    "activa": true
+  }
+},
+{
+  "model": "app_catalogo.categoria",
+  "pk": 6,
+  "fields": {
+    "nombre": "Camas y descanso",
+    "slug": "camas-y-descanso",
+    "descripcion": "",
+    "activa": true
+  }
+},
+{
+  "model": "app_catalogo.producto",
+  "pk": 1,
+  "fields": {
+    "nombre": "Alimento natural para perro",
+    "slug": "alimento-natural-para-perro",
+    "descripcion": "Producto de demostración para el bienestar de tu mascota.",
+    "precio": "68000.00",
+    "stock": 12,
+    "categoria": 1,
+    "imagen": "",
+    "activo": true,
+    "destacado": true,
+    "creado": "2026-12-14T23:34:57.806Z"
+  }
+},
+{
+  "model": "app_catalogo.producto",
+  "pk": 2,
+  "fields": {
+    "nombre": "Arnés paseo seguro",
+    "slug": "arnes-paseo-seguro",
+    "descripcion": "Producto de demostración para el bienestar de tu mascota.",
+    "precio": "42000.00",
+    "stock": 7,
+    "categoria": 2,
+    "imagen": "",
+    "activo": true,
+    "destacado": true,
+    "creado": "2026-12-14T23:34:57.820Z"
+  }
+},
+{
+  "model": "app_catalogo.producto",
+  "pk": 3,
+  "fields": {
+    "nombre": "Pelota resistente",
+    "slug": "pelota-resistente",
+    "descripcion": "Producto de demostración para el bienestar de tu mascota.",
+    "precio": "18000.00",
+    "stock": 3,
+    "categoria": 3,
+    "imagen": "",
+    "activo": true,
+    "destacado": true,
+    "creado": "2026-12-14T23:34:57.833Z"
+  }
+},
+{
+  "model": "app_catalogo.producto",
+  "pk": 4,
+  "fields": {
+    "nombre": "Shampoo piel sensible",
+    "slug": "shampoo-piel-sensible",
+    "descripcion": "Producto de demostración para el bienestar de tu mascota.",
+    "precio": "32000.00",
+    "stock": 9,
+    "categoria": 4,
+    "imagen": "",
+    "activo": true,
+    "destacado": true,
+    "creado": "2026-12-14T23:34:57.845Z"
+  }
+},
+{
+  "model": "app_catalogo.servicio",
+  "pk": 1,
+  "fields": {
+    "nombre": "Peluquería",
+    "slug": "peluqueria",
+    "descripcion": "Servicio de ejemplo brindado con cuidado y atención.",
+    "precio": "55000.00",
+    "duracion_minutos": 60,
+    "imagen": "",
+    "activo": true
+  }
+},
+{
+  "model": "app_catalogo.servicio",
+  "pk": 2,
+  "fields": {
+    "nombre": "Consulta veterinaria",
+    "slug": "consulta-veterinaria",
+    "descripcion": "Servicio de ejemplo brindado con cuidado y atención.",
+    "precio": "75000.00",
+    "duracion_minutos": 30,
+    "imagen": "",
+    "activo": true
+  }
+},
+{
+  "model": "app_catalogo.servicio",
+  "pk": 3,
+  "fields": {
+    "nombre": "Paseo",
+    "slug": "paseo",
+    "descripcion": "Servicio de ejemplo brindado con cuidado y atención.",
+    "precio": "25000.00",
+    "duracion_minutos": 60,
+    "imagen": "",
+    "activo": true
+  }
+}
+]
