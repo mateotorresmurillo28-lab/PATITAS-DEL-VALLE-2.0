@@ -1,0 +1,46 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261214184044
+Nombre de usuario: LAPTOP-MATEO093\CodexSandboxOffline
+Usuario RunAs: LAPTOP-MATEO093\CodexSandboxOffline
+Nombre de la configuración: 
+Máquina: LAPTOP-MATEO093 (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$pythonExe=(Resolve-Path '.\.venv\Scripts\python.exe').Path; if(Test-Path 'evidencias\terminal_python_no_disponible.txt'){Move-Item -LiteralPath 'evidencias\terminal_python_no_disponible.txt' -Destination 'evidencias\terminal_intento_inicial_python_no_disponible.txt' -Force}; Start-Transcript -LiteralPath 'evidencias\terminal_resultados_verificados.txt' -Force | Out-Null; Write-Output 'Patitas del Valle 2.0 — verificación final en PowerShell'; Write-Output "Python: $(& $pythonExe --version)"; Write-Output '=== manage.py check ==='; & $pythonExe manage.py check; Write-Output "EXIT=$LASTEXITCODE"; Write-Output '=== makemigrations --check --dry-run ==='; & $pythonExe manage.py makemigrations --check --dry-run; Write-Output "EXIT=$LASTEXITCODE"; Write-Output '=== manage.py migrate ==='; & $pythonExe manage.py migrate; Write-Output "EXIT=$LASTEXITCODE"; Write-Output '=== manage.py test ==='; & $pythonExe manage.py test --verbosity 1; Write-Output "EXIT=$LASTEXITCODE"; Write-Output '=== pytest completo ==='; & $pythonExe -m pytest -q; Write-Output "EXIT=$LASTEXITCODE"; Write-Output '=== pytest pruebas + JUnit XML ==='; & $pythonExe -m pytest pruebas --junitxml=resultados.xml -q; Write-Output "EXIT=$LASTEXITCODE"; Write-Output '=== CSV desde resultados.xml ==='; & $pythonExe a_csv.py resultados.xml; Write-Output "EXIT=$LASTEXITCODE"; Stop-Transcript | Out-Null
+Id. de proceso: 27780
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Patitas del Valle 2.0 — verificación final en PowerShell
+Python: Python 3.13.17
+=== manage.py check ===
+
+EXIT=0
+=== makemigrations --check --dry-run ===
+
+EXIT=0
+=== manage.py migrate ===
+
+EXIT=0
+=== manage.py test ===
+
+EXIT=0
+=== pytest completo ===
+
+EXIT=0
+=== pytest pruebas + JUnit XML ===
+
+EXIT=0
+=== CSV desde resultados.xml ===
+
+EXIT=0
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261214184122
+**********************

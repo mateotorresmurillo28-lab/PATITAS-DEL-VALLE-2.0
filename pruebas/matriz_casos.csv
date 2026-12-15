@@ -1,0 +1,23 @@
+id,caso,resultado_esperado,estado
+PV-001,La portada carga,HTTP 200,PENDIENTE
+PV-002,Registro con datos válidos,Cuenta inactiva y correo enviado,PENDIENTE
+PV-003,Correo inválido,Formulario rechazado,PENDIENTE
+PV-004,Campos obligatorios vacíos,Formulario rechazado,PENDIENTE
+PV-005,Campos con solo espacios,Formulario rechazado,PENDIENTE
+PV-006,Contraseñas distintas,Formulario rechazado,PENDIENTE
+PV-007,Activación con token válido,Cuenta activa,PENDIENTE
+PV-008,Activación con token alterado,Cuenta permanece inactiva,PENDIENTE
+PV-009,Agregar producto al carrito,Subtotal correcto,PENDIENTE
+PV-010,Cantidad cero o negativa,Operación rechazada,PENDIENTE
+PV-011,Stock agotado,No permite agregar,PENDIENTE
+PV-012,Stock cambiado antes del pago,Pedido no creado,PENDIENTE
+PV-013,Confirmar pedido,Stock descontado una vez,PENDIENTE
+PV-014,Acceso cliente al panel administrativo,Acceso denegado,PENDIENTE
+PV-015,Acceso administrador al panel,Dashboard disponible,PENDIENTE
+PV-016,Pedido de otro cliente,No aparece en historial,PENDIENTE
+PV-017,Mascota de otro usuario,No seleccionable ni reservable,PENDIENTE
+PV-018,Cita en domingo,Validación rechazada,PENDIENTE
+PV-019,Cita fuera de horario,Validación rechazada,PENDIENTE
+PV-020,Cancelar cita propia futura,Cita cancelada y cupo liberado,PENDIENTE
+PV-021,Cancelar cita de otro cliente,HTTP 404,PENDIENTE
+PV-022,Acceso a Django admin como usuario normal,Acceso denegado,PENDIENTE

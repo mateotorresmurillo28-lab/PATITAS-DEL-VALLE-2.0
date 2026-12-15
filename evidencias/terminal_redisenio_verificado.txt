@@ -1,0 +1,36 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261214190650
+Nombre de usuario: LAPTOP-MATEO093\CodexSandboxOffline
+Usuario RunAs: LAPTOP-MATEO093\CodexSandboxOffline
+Nombre de la configuración: 
+Máquina: LAPTOP-MATEO093 (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$pythonExe=(Resolve-Path '.\.venv\Scripts\python.exe').Path; if(Test-Path 'evidencias\terminal_resultados_verificados.txt'){Move-Item -LiteralPath 'evidencias\terminal_resultados_verificados.txt' -Destination 'evidencias\terminal_resultados_antes_redisenio.txt' -Force}; Start-Transcript -LiteralPath 'evidencias\terminal_redisenio_verificado.txt' -Force | Out-Null; Write-Output 'Patitas del Valle 2.0 — verificación del rediseño'; & $pythonExe manage.py check; Write-Output "CHECK_EXIT=$LASTEXITCODE"; & $pythonExe manage.py test --verbosity 1; Write-Output "DJANGO_TEST_EXIT=$LASTEXITCODE"; & $pythonExe -m pytest -q; Write-Output "PYTEST_EXIT=$LASTEXITCODE"; & $pythonExe -m pytest pruebas --junitxml=resultados.xml -q; Write-Output "JUNIT_EXIT=$LASTEXITCODE"; & $pythonExe a_csv.py resultados.xml; Write-Output "CSV_EXIT=$LASTEXITCODE"; node --check static\js\site.js; Write-Output "JS_EXIT=$LASTEXITCODE"; Stop-Transcript | Out-Null
+Id. de proceso: 20568
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Patitas del Valle 2.0 — verificación del rediseño
+
+CHECK_EXIT=0
+
+DJANGO_TEST_EXIT=0
+
+PYTEST_EXIT=0
+
+JUNIT_EXIT=0
+
+CSV_EXIT=0
+
+JS_EXIT=0
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261214190724
+**********************

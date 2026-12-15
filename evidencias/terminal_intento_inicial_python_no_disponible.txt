@@ -1,0 +1,81 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261214182942
+Nombre de usuario: LAPTOP-MATEO093\CodexSandboxOffline
+Usuario RunAs: LAPTOP-MATEO093\CodexSandboxOffline
+Nombre de la configuración: 
+Máquina: LAPTOP-MATEO093 (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+New-Item -ItemType Directory -Force -Path 'evidencias' | Out-Null; Start-Transcript -LiteralPath 'evidencias\terminal_python_no_disponible.txt' -Force | Out-Null; Write-Output 'EVIDENCIA DE TERMINAL - Patitas del Valle 2.0'; Write-Output 'Intentos realizados en PowerShell. El ejecutable no pudo iniciarse; no son resultados de pruebas.'; Write-Output '=== py -3.13 --version ==='; try { py -3.13 --version } catch { Write-Output $_.Exception.Message }; Write-Output '=== python manage.py check ==='; try { python manage.py check } catch { Write-Output $_.Exception.Message }; Write-Output '=== python manage.py test ==='; try { python manage.py test } catch { Write-Output $_.Exception.Message }; Write-Output '=== python -m pytest ==='; try { python -m pytest } catch { Write-Output $_.Exception.Message }; Write-Output '=== python -m pytest pruebas --junitxml=resultados.xml ==='; try { python -m pytest pruebas --junitxml=resultados.xml } catch { Write-Output $_.Exception.Message }; Write-Output '=== python a_csv.py resultados.xml ==='; try { python a_csv.py resultados.xml } catch { Write-Output $_.Exception.Message }; Write-Output '=== python revisar_despliegue.py ==='; try { python revisar_despliegue.py } catch { Write-Output $_.Exception.Message }; Write-Output '=== python verificar_sitio.py ==='; try { python verificar_sitio.py } catch { Write-Output $_.Exception.Message }; Stop-Transcript | Out-Null
+Id. de proceso: 2776
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+EVIDENCIA DE TERMINAL - Patitas del Valle 2.0
+Intentos realizados en PowerShell. El ejecutable no pudo iniciarse; no son resultados de pruebas.
+=== py -3.13 --version ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'py.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 389
++ ... Output '=== py -3.13 --version ==='; try { py -3.13 --version } catch ...
++                                                ~~~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'py.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 389
++ ... Output '=== py -3.13 --version ==='; try { py -3.13 --version } catch ...
++                                                ~~~~~~~~~~~~~~~~~~.
+=== python manage.py check ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 508
++ ... === python manage.py check ==='; try { python manage.py check } catch ...
++                                            ~~~~~~~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 508
++ ... === python manage.py check ==='; try { python manage.py check } catch ...
++                                            ~~~~~~~~~~~~~~~~~~~~~~.
+=== python manage.py test ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 630
++ ...  '=== python manage.py test ==='; try { python manage.py test } catch ...
++                                             ~~~~~~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 630
++ ...  '=== python manage.py test ==='; try { python manage.py test } catch ...
++                                             ~~~~~~~~~~~~~~~~~~~~~.
+=== python -m pytest ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 746
++ ... ite-Output '=== python -m pytest ==='; try { python -m pytest } catch ...
++                                                  ~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 746
++ ... ite-Output '=== python -m pytest ==='; try { python -m pytest } catch ...
++                                                  ~~~~~~~~~~~~~~~~.
+=== python -m pytest pruebas --junitxml=resultados.xml ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 891
++ ... ==='; try { python -m pytest pruebas --junitxml=resultados.xml } catc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 891
++ ... ==='; try { python -m pytest pruebas --junitxml=resultados.xml } catc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+=== python a_csv.py resultados.xml ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 1050
++ ... .py resultados.xml ==='; try { python a_csv.py resultados.xml } catch ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 1050
++ ... .py resultados.xml ==='; try { python a_csv.py resultados.xml } catch ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+=== python revisar_despliegue.py ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 1187
++ ... evisar_despliegue.py ==='; try { python revisar_despliegue.py } catch ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 1187
++ ... evisar_despliegue.py ==='; try { python revisar_despliegue.py } catch ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~.
+=== python verificar_sitio.py ===
+PS>ErrorTerminación(): "Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 1319
++ ... thon verificar_sitio.py ==='; try { python verificar_sitio.py } catch ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~."
+Error al ejecutar el programa 'python.exe': El sistema no tiene acceso al archivoEn línea: 2 Carácter: 1319
++ ... thon verificar_sitio.py ==='; try { python verificar_sitio.py } catch ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~.
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261214182953
+**********************
