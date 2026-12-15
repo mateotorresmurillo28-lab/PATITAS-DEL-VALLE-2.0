@@ -2,6 +2,8 @@ services:
   - type: web
     name: patitas-del-valle-2
     runtime: python
+    plan: free
+    region: ohio
     buildCommand: bash build.sh
     startCommand: gunicorn pr_patitas.wsgi:application --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-2}
     healthCheckPath: /
@@ -18,13 +20,13 @@ services:
         value: .onrender.com,localhost,127.0.0.1
       - key: WEB_CONCURRENCY
         value: "2"
-      - key: EMAIL_HOST
+      - key: DJANGO_SUPERUSER_USERNAME
         sync: false
-      - key: EMAIL_PORT
-        value: "587"
-      - key: EMAIL_HOST_USER
+      - key: DJANGO_SUPERUSER_EMAIL
         sync: false
-      - key: EMAIL_HOST_PASSWORD
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      - key: RESEND_API_KEY
         sync: false
       - key: DEFAULT_FROM_EMAIL
         sync: false
